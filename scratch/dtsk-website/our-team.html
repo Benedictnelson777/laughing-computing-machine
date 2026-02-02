@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team - DTSK</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <img src="logo.png" alt="DTSK Logo" class="logo-img">
+            <span class="logo-text">DTSK - Autism Awareness, Acceptance, & Inclusion</span>
+        </div>
+        <div class="contact-info">
+            <div>📞 +254-111-438-968</div>
+            <div>✉️ info@dtsk.or.ke</div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="index.html">HOME</a>
+
+        <div class="nav-dropdown">
+            <a href="resources.html" class="nav-dropdown-trigger">RESOURCES ▼</a>
+            <div class="nav-dropdown-menu">
+                <a href="getting-started.html">🚀 Getting Started</a>
+                <a href="legal-rights.html">⚖️ Legal Rights and Advocacy</a>
+                <a href="therapy.html">🎯 Therapy Activities</a>
+                <a href="education.html">🎓 Education</a>
+                <a href="support.html">💬 Find Support</a>
+            </div>
+        </div>
+
+        <div class="nav-dropdown">
+            <a href="membership.html" class="nav-dropdown-trigger">MEMBERSHIP ▼</a>
+            <div class="nav-dropdown-menu">
+                <a href="membership.html#benefits">💎 Benefits</a>
+                <a href="membership.html#types">💰 Membership Types</a>
+                <a href="register.html">✍️ Join Now</a>
+            </div>
+        </div>
+
+        <div class="nav-dropdown">
+            <a href="about.html" class="nav-dropdown-trigger">ABOUT ▼</a>
+            <div class="nav-dropdown-menu">
+                <a href="about.html#mission">🎯 Our Mission</a>
+                <a href="about.html#vision">👁️ Our Vision</a>
+                <a href="about.html#values">💎 Our Values</a>
+                <a href="about.html#whatwedo">🌟 What We Do</a>
+                <a href="our-team.html">👥 Our Team</a>
+            </div>
+        </div>
+
+        <a href="index.html#news">NEWS & EVENTS</a>
+        <a href="index.html#contact">CONTACT</a>
+        <div class="nav-search-container">
+            <input type="text" id="globalSearchInput" class="nav-search-input" placeholder="Search...">
+            <button class="nav-search-btn" onclick="toggleSearch()">🔍</button>
+        </div>
+        <a href="donate.html" class="nav-donate-btn">DONATE</a>
+    </nav>
+
+    <!-- TEAM HERO / LANDING IMAGE -->
+    <section>
+        <div class="team-hero"
+            style="background-image: url('team_landing.jpg'); background-size: cover; background-position: top center; height: 400px; display: flex; align-items: center; justify-content: center; position: relative;">
+            <div
+                style="background: rgba(0, 0, 0, 0.075); width: 100%; height: 100%; position: absolute; top:0; left:0;">
+            </div>
+            <h1
+                style="color: white; font-size: 3em; position: relative; z-index: 1; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+                Meet Our Team
+            </h1>
+        </div>
+    </section>
+
+    <!-- TEAM CONTENT -->
+    <section class="container" style="padding: 40px 20px;">
+        <div class="team-grid">
+            <!-- Alice Mundia -->
+            <div class="team-member-card">
+                <img src="alice_mundia.jpg" alt="Alice Mundia" class="team-img">
+                <div class="team-content">
+                    <h2>Alice Mundia</h2>
+                    <h3>Chairperson, DTSK</h3>
+                    <p>Alice Mundia is a mother and caregiver to a 22-year-old son with autism. She has volunteered in
+                        disability rights advocacy for 15 years, with a specific focus on advocating for the rights of
+                        autistic persons.</p>
+                    <p>In 2015, Alice co-founded the Differently Talented Society of Kenya (DTSK) with other parents,
+                        caregivers, and professionals, and has served as chairperson for 10 years. Under her leadership,
+                        DTSK has grown into an organization that places the aspirations, needs, and interests of persons
+                        with neurodevelopmental disabilities at the center of service design and delivery.</p>
+                    <p>Alice has demonstrated exceptional passion, commitment, and determination in building DTSK. She
+                        and the committee have empowered DTSK members to view themselves through a lens of empowerment
+                        and resilience, rather than as objects of charity—challenging the common perception in Kenyan
+                        society that people with disabilities can be "fixed" through alms and medical interventions
+                        alone.</p>
+                    <p>Alice holds a Master's in Business Administration (Finance) from the University of Nairobi, a
+                        Bachelor of Commerce (Finance), CPA (K), and is an alumnus of the International Disability
+                        Alliance (IDA) Bridge CRPD/SDGs Training.</p>
+                </div>
+            </div>
+
+            <!-- James Karanja -->
+            <div class="team-member-card">
+                <img src="james_karanja.jpg" alt="James Karanja" class="team-img">
+                <div class="team-content">
+                    <h2>James Karanja</h2>
+                    <h3>Vice-Chairperson, DTSK</h3>
+                    <p>James Karanja is passionate about transforming the challenges of autism in Kenya into
+                        opportunities for empowerment. He co-founded DTSK in 2015 and currently serves as Vice
+                        Chairperson, leading an organization that supports over 500 individuals with autism and their
+                        families.</p>
+                    <p>James holds a Master's in Disability Policy and Practice from Flinders University, Australia, a
+                        Bachelor's in Special Education from Maseno University, and a Postgraduate Certificate in
+                        Vocational Education Management from Chisholm Institute, Melbourne. He is a recipient of Study
+                        Adelaide's 2021 International Student of the Year Award.</p>
+                    <p>With over 15 years of experience in vocational education and disability engagement, James is
+                        developing the Naweza Microenterprise Project to empower young people with disabilities through
+                        entrepreneurship training and support.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="team-pagination">
+            <!-- Current Page -->
+            <span class="page-number active">1</span>
+            <!-- Next Arrow -->
+            <a href="our-team-2.html" class="page-arrow">Next ➡️</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About DTSK</h3>
+                <p>Differently Talented Society of Kenya is a community organization dedicated to supporting autistic
+                    individuals and their families through resources, advocacy, and inclusion.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="resources.html">Resources</a>
+                <a href="membership.html">Membership</a>
+                <a href="about.html">About Us</a>
+                <a href="index.html#donate">Donate</a>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <a href="getting-started.html">Getting Started</a>
+                <a href="legal-rights.html">Legal Rights and Advocacy</a>
+                <a href="therapy.html">Therapy Activities</a>
+                <a href="education.html">Education</a>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <p>📞 +254-111-438-968</p>
+                <p>✉️ info@dtsk.or.ke</p>
+                <p>📍 Nairobi, Kenya</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 DTSK - Differently Talented Society of Kenya. All rights reserved.</p>
+            <p>Promoting Autism Awareness, Acceptance, & Inclusion</p>
+        </div>
+    </footer>
+
+
+    <!-- WhatsApp Widget -->
+    <div id="whatsapp-widget" class="whatsapp-widget"></div>
+
+    <script src="script.js"></script>
+    <script src="whatsapp-widget.js"></script>
+</body>
+
+</html>

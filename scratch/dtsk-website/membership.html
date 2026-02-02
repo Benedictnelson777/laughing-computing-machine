@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership - DTSK</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <img src="logo.png" alt="DTSK Logo" class="logo-img">
+            <span class="logo-text">DTSK - Autism Awareness, Acceptance, & Inclusion</span>
+        </div>
+        <div class="contact-info">
+            <div>📞 +254-111-438-968</div>
+            <div>✉️ info@dtsk.or.ke</div>
+            <div id="userMenu" class="user-menu">
+                <a href="login.html" class="auth-btn login">LOGIN</a>
+                <a href="register.html" class="auth-btn register">JOIN</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="index.html">HOME</a>
+
+        <div class="nav-dropdown">
+            <a href="resources.html" class="nav-dropdown-trigger">RESOURCES ▼</a>
+            <div class="nav-dropdown-menu">
+                <a href="getting-started.html">🚀 Getting Started</a>
+                <a href="legal-rights.html">⚖️ Legal Rights and Advocacy</a>
+                <a href="therapy.html">🎯 Therapy Activities</a>
+                <a href="education.html">🎓 Education</a>
+                <a href="support.html">💬 Find Support</a>
+            </div>
+        </div>
+
+        <div class="nav-dropdown">
+            <a href="membership.html" class="nav-dropdown-trigger">MEMBERSHIP ▼</a>
+            <div class="nav-dropdown-menu">
+                <a href="membership.html#benefits">💎 Benefits</a>
+                <a href="membership.html#types">💰 Membership Types</a>
+                <a href="register.html">✍️ Join Now</a>
+            </div>
+        </div>
+
+        <div class="nav-dropdown">
+            <a href="about.html" class="nav-dropdown-trigger">ABOUT ▼</a>
+            <div class="nav-dropdown-menu">
+                <a href="about.html#mission">🎯 Our Mission</a>
+                <a href="about.html#vision">👁️ Our Vision</a>
+                <a href="about.html#values">💎 Our Values</a>
+                <a href="about.html#whatwedo">🌟 What We Do</a>
+                <a href="our-team.html">👥 Our Team</a>
+            </div>
+        </div>
+
+        <a href="index.html#news">NEWS & EVENTS</a>
+        <a href="index.html#contact">CONTACT</a>
+        <div class="nav-search-container">
+            <input type="text" id="globalSearchInput" class="nav-search-input" placeholder="Search...">
+            <button class="nav-search-btn" onclick="toggleSearch()">🔍</button>
+        </div>
+        <a href="donate.html" class="nav-donate-btn">DONATE</a>
+    </nav>
+
+    <!-- MEMBERSHIP SECTION -->
+    <section id="membership">
+        <div class="membership-hero">
+            <h1>🤝 Join Our Community</h1>
+            <p>Connect with families who understand your journey, access exclusive support, and make your voice heard in
+                autism advocacy across Kenya</p>
+            <div class="member-count">👥 Over 500+ Active Members Across Kenya</div>
+        </div>
+
+        <div class="container">
+            <div class="value-section" id="benefits">
+                <h2>What is DTSK Membership?</h2>
+                <p class="subtitle">A supportive community of families, self-advocates, and professionals united in
+                    supporting autism acceptance and disability rights in Kenya</p>
+
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">💬</div>
+                        <h3>Support & Connection</h3>
+                        <p>Monthly meetings, WhatsApp community, and peer support from families who truly understand</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📚</div>
+                        <h3>Resources & Education</h3>
+                        <p>Exclusive workshops, training materials, and member-only resource library</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">⚖️</div>
+                        <h3>Advocacy & Voice</h3>
+                        <p>Participate in policy work, vote on priorities, and access legal support network</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header" id="types">
+                <h2>Choose Your Membership</h2>
+                <p>All membership types receive full benefits</p>
+            </div>
+
+            <div class="types-grid" id="membershipTypes"></div>
+
+            <div class="waiver-info">
+                <h4>💚 Financial Assistance Available</h4>
+                <p><strong>Financial constraints should never prevent participation.</strong> Contact us for hardship
+                    waivers.</p>
+            </div>
+
+            <div class="registration-section" id="registration">
+                <h2>Join DTSK Today</h2>
+                <p class="intro">Complete the form below to become a member</p>
+                <form class="form-container" id="membershipForm"></form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About DTSK</h3>
+                <p>Differently Talented Society of Kenya is a community organization dedicated to supporting autistic
+                    individuals and their families through resources, advocacy, and inclusion.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="resources.html">Resources</a>
+                <a href="membership.html">Membership</a>
+                <a href="about.html">About Us</a>
+                <a href="index.html#donate">Donate</a>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <a href="getting-started.html">Getting Started</a>
+                <a href="legal-rights.html">Legal Rights and Advocacy</a>
+                <a href="therapy.html">Therapy Activities</a>
+                <a href="education.html">Education</a>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <p>📞 +254-111-438-968</p>
+                <p>✉️ info@dtsk.or.ke</p>
+                <p>📍 Nairobi, Kenya</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 DTSK - Differently Talented Society of Kenya. All rights reserved.</p>
+            <p>Promoting Autism Awareness, Acceptance, & Inclusion</p>
+        </div>
+    </footer>
+
+
+    <!-- WhatsApp Widget -->
+    <div id="whatsapp-widget" class="whatsapp-widget"></div>
+
+    <script src="script.js"></script>
+    <script src="whatsapp-widget.js"></script>
+</body>
+
+</html>

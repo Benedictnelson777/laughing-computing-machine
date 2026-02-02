@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DTSK Mobile Demo - Resources | Membership | Donate</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #1a202c;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Mobile Phone Frame */
+        .phone-container {
+            background: #2d3748;
+            border-radius: 40px;
+            padding: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .phone-screen {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            height: 700px;
+            position: relative;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            background: #2c5282;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px 10px;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: white;
+            border-bottom-color: #48bb78;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Scrollable Content */
+        .phone-content {
+            height: calc(700px - 54px);
+            overflow-y: auto;
+            background: #f7fafc;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Header */
+        .mobile-header {
+            background: #2c5282;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .mobile-header h1 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .mobile-header p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        /* Contact Bar */
+        .contact-bar {
+            background: #1a365d;
+            color: white;
+            padding: 10px;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        /* Hero Sections */
+        .hero {
+            padding: 30px 15px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero.resources {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+
+        .hero.membership {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+        }
+
+        .hero.donate {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+        }
+
+        .hero h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        /* Content Container */
+        .content {
+            padding: 15px;
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #4a5568;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+
+        .card li {
+            padding: 6px 0;
+            font-size: 13px;
+            color: #4a5568;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .card.resources li:before {
+            color: #48bb78;
+        }
+
+        .card.membership li:before {
+            color: #ed8936;
+        }
+
+        .card.donate li:before {
+            color: #f56565;
+        }
+
+        /* Buttons */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-primary.membership {
+            background: #ed8936;
+        }
+
+        .btn-primary.donate {
+            background: #f56565;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #2d3748;
+            margin-top: 10px;
+        }
+
+        /* Resource List */
+        .resource-item {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-left: 4px solid #48bb78;
+        }
+
+        .resource-tag {
+            display: inline-block;
+            background: #c6f6d5;
+            color: #22543d;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .resource-item h4 {
+            font-size: 15px;
+            margin-bottom: 6px;
+            color: #2d3748;
+        }
+
+        .resource-item p {
+            font-size: 13px;
+            color: #4a5568;
+            margin-bottom: 10px;
+        }
+
+        .resource-meta {
+            font-size: 11px;
+            color: #718096;
+            margin-bottom: 10px;
+        }
+
+        /* Price Cards */
+        .price-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-top: 4px solid #ed8936;
+            text-align: center;
+        }
+
+        .price-card.popular {
+            border-top-color: #f56565;
+            position: relative;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: #f56565;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .price-card h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #2d3748;
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ed8936;
+            margin-bottom: 5px;
+        }
+
+        .period {
+            font-size: 12px;
+            color: #718096;
+            margin-bottom: 12px;
+        }
+
+        /* Donation Amounts */
+        .amount-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .amount-option {
+            background: #fff5f5;
+            border: 2px solid #feb2b2;
+            border-radius: 8px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .amount-option.selected {
+            background: #f56565;
+            border-color: #f56565;
+            color: white;
+        }
+
+        .amount-option .price {
+            font-size: 20px;
+            font-weight: 700;
+            color: inherit;
+        }
+
+        .amount-option .impact {
+            font-size: 11px;
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+
+        /* Payment Method */
+        .payment-method {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+
+        .payment-method.selected {
+            border-color: #48bb78;
+            background: #f0fff4;
+        }
+
+        .payment-method h4 {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #2d3748;
+        }
+
+        .payment-details {
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: monospace;
+            margin-top: 8px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #2d3748;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #718096;
+        }
+
+        /* Cross Promo */
+        .cross-promo {
+            background: #fff5e6;
+            border: 2px solid #ffa94d;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .cross-promo h4 {
+            color: #c05621;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .cross-promo p {
+            color: #744210;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: #c6f6d5;
+            border: 2px solid #48bb78;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeInSlide 0.3s;
+        }
+
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-message h3 {
+            color: #22543d;
+            margin-bottom: 10px;
+        }
+
+        .success-message p {
+            color: #2d5a44;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Bottom Note */
+        .demo-note {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 90%;
+            z-index: 200;
+        }
+
+        .demo-note p {
+            font-size: 14px;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .demo-note small {
+            font-size: 12px;
+            color: #718096;
+        }
+
+        /* Scrollbar styling */
+        .phone-content::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .phone-content::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+
+        .phone-content::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="phone-container">
+        <div class="phone-screen">
+            <!-- Tab Navigation -->
+            <div class="tab-nav">
+                <button class="tab-btn active" onclick="switchTab('resources')">
+                    📚 Resources
+                </button>
+                <button class="tab-btn" onclick="switchTab('membership')">
+                    🤝 Membership
+                </button>
+                <button class="tab-btn" onclick="switchTab('donate')">
+                    ❤️ Donate
+                </button>
+                <button class="tab-btn" onclick="switchTab('team')">
+                    👥 Team
+                </button>
+                <button class="tab-btn" onclick="switchTab('contact')">
+                    📞 Contact
+                </button>
+            </div>
+
+            <!-- Scrollable Content -->
+            <div class="phone-content">
+                <!-- RESOURCES TAB -->
+                <div class="tab-content active" id="resources">
+                    <div class="hero resources">
+                        <h2>📚 Free Resources</h2>
+                        <p>Practical guides for families</p>
+                    </div>
+
+                    <div class="contact-bar">
+                        DTSK - Autism Awareness, Acceptance, & Inclusion | 📞 +254-111-438-968
+                    </div>
+
+                    <div class="content">
+                        <div class="card resources">
+                            <h3>🌟 Most Downloaded</h3>
+                            <p style="font-size: 13px;">Start with these essential guides</p>
+                        </div>
+
+                        <div class="resource-item">
+                            <span class="resource-tag">PDF GUIDE</span>
+                            <h4>Understanding Autism: A Kenyan Parent's Guide</h4>
+                            <p>Simple explanation of autism, early signs, and first steps after diagnosis.</p>
+                            <div class="resource-meta">📄 4 pages • ⏱️ 5 min read • 🌍 English & Kiswahili</div>
+                            <button class="btn btn-primary" onclick="showDownloadMessage()">📥 Download Free</button>
+                        </div>
+
+                        <div class="resource-item">
+                            <span class="resource-tag">LEGAL TEMPLATE</span>
+                            <h4>Your Child's Educational Rights</h4>
+                            <p>Constitutional rights, school accommodations, and template letters.</p>
+                            <div class="resource-meta">📄 3 pages • ⚖️ Based on Article 54</div>
+                            <button class="btn btn-primary" onclick="showDownloadMessage()">📥 Download Free</button>
+                        </div>
+
+                        <div class="resource-item">
+                            <span class="resource-tag">DIRECTORY</span>
+                            <h4>Finding Support Services in Kenya</h4>
+                            <p>Therapists, diagnostic centers, and support organizations by region.</p>
+                            <div class="resource-meta">📍 By region • 📅 Updated Dec 2024</div>
+                            <button class="btn btn-primary" onclick="showDownloadMessage()">📥 Download Free</button>
+                        </div>
+
+                        <div class="resource-item">
+                            <span class="resource-tag">ACTIVITY GUIDE</span>
+                            <h4>Home Therapy Activities</h4>
+                            <p>Simple sensory and communication exercises using local materials.</p>
+                            <div class="resource-meta">📄 6 pages • 🎨 15+ activities</div>
+                            <button class="btn btn-primary" onclick="showDownloadMessage()">📥 Download Free</button>
+                        </div>
+
+                        <div class="cross-promo">
+                            <h4>🤝 Want More Support?</h4>
+                            <p>Join our community for workshops, advocacy help, and peer support</p>
+                            <button class="btn btn-secondary" onclick="switchTab('membership')">Learn About Membership
+                                →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MEMBERSHIP TAB -->
+                <div class="tab-content" id="membership">
+                    <div class="hero membership">
+                        <h2>🤝 Join Our Community</h2>
+                        <p>500+ families supporting each other</p>
+                    </div>
+
+                    <div class="contact-bar">
+                        DTSK - Autism Awareness, Acceptance, & Inclusion | 📞 +254-111-438-968
+                    </div>
+
+                    <div class="content">
+                        <div class="card membership">
+                            <h3>Membership Benefits</h3>
+                            <ul>
+                                <li>Monthly support group meetings</li>
+                                <li>Member WhatsApp community</li>
+                                <li>Exclusive workshops & training</li>
+                                <li>Priority advocacy support</li>
+                                <li>Quarterly newsletter</li>
+                                <li>Member resource library</li>
+                            </ul>
+                        </div>
+
+                        <h3 style="font-size: 18px; margin: 20px 0 15px; color: #2d3748;">Choose Your Membership</h3>
+
+                        <div class="price-card popular">
+                            <span class="popular-badge">MOST POPULAR</span>
+                            <h4>Individual/Family</h4>
+                            <div class="price">KSh 2,000</div>
+                            <div class="period">per year</div>
+                            <p style="font-size: 13px; margin-bottom: 12px;">For parents, caregivers, autistic
+                                individuals</p>
+                            <button class="btn btn-primary membership" onclick="showMembershipForm()">Join Now
+                                →</button>
+                        </div>
+
+                        <div class="price-card">
+                            <h4>Professional</h4>
+                            <div class="price">KSh 3,000</div>
+                            <div class="period">per year</div>
+                            <p style="font-size: 13px; margin-bottom: 12px;">For therapists, teachers, professionals</p>
+                            <button class="btn btn-primary membership" onclick="showMembershipForm()">Join Now
+                                →</button>
+                        </div>
+
+                        <div class="price-card">
+                            <h4>Student</h4>
+                            <div class="price">KSh 1,000</div>
+                            <div class="period">per year</div>
+                            <p style="font-size: 13px; margin-bottom: 12px;">University/college students</p>
+                            <button class="btn btn-primary membership" onclick="showMembershipForm()">Join Now
+                                →</button>
+                        </div>
+
+                        <div
+                            style="background: #e6f4ea; padding: 15px; border-radius: 8px; border-left: 4px solid #48bb78; margin-top: 15px;">
+                            <h4 style="color: #22543d; font-size: 15px; margin-bottom: 8px;">💚 Financial Assistance
+                            </h4>
+                            <p style="color: #2d5a44; font-size: 13px;">Can't afford membership? Contact us for
+                                confidential hardship waiver: info@dtsk.or.ke</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DONATE TAB -->
+                <div class="tab-content" id="donate">
+                    <div class="hero donate">
+                        <h2>❤️ Support Our Mission</h2>
+                        <p>Help empower more families</p>
+                    </div>
+
+                    <div class="contact-bar">
+                        DTSK - Autism Awareness, Acceptance, & Inclusion | 📞 +254-111-438-968
+                    </div>
+
+                    <div class="content">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-number">500+</div>
+                                <div class="stat-label">Families Helped</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">200+</div>
+                                <div class="stat-label">Support Groups</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">100+</div>
+                                <div class="stat-label">Parents Trained</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">50+</div>
+                                <div class="stat-label">Legal Cases</div>
+                            </div>
+                        </div>
+
+                        <div class="card donate">
+                            <h3>What Your Donation Provides</h3>
+                            <ul>
+                                <li>KSh 500 = Therapy materials for 2 children</li>
+                                <li>KSh 1,000 = One support group meeting</li>
+                                <li>KSh 2,500 = Resources for 50 families</li>
+                                <li>KSh 5,000 = Training workshop</li>
+                            </ul>
+                        </div>
+
+                        <h3 style="font-size: 18px; margin: 20px 0 15px; color: #2d3748;">Select Amount</h3>
+
+                        <div class="amount-grid">
+                            <div class="amount-option" onclick="selectDonation(500, event)">
+                                <div class="price">KSh 500</div>
+                                <div class="impact">2 children</div>
+                            </div>
+                            <div class="amount-option" onclick="selectDonation(1000, event)">
+                                <div class="price">KSh 1,000</div>
+                                <div class="impact">1 meeting</div>
+                            </div>
+                            <div class="amount-option" onclick="selectDonation(2500, event)">
+                                <div class="price">KSh 2,500</div>
+                                <div class="impact">50 families</div>
+                            </div>
+                            <div class="amount-option" onclick="selectDonation(5000, event)">
+                                <div class="price">KSh 5,000</div>
+                                <div class="impact">Workshop</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Or enter custom amount</label>
+                            <input type="number" placeholder="Enter amount in KSh" min="100" id="customDonation">
+                        </div>
+
+                        <div style="text-align: center; margin: 20px 0;">
+                            <strong style="font-size: 20px; color: #f56565;">Total: <span id="donationTotal">KSh
+                                    0</span></strong>
+                        </div>
+
+                        <h3 style="font-size: 18px; margin: 20px 0 15px; color: #2d3748;">Payment Method</h3>
+
+                        <div class="payment-method selected">
+                            <h4>📱 M-Pesa (Recommended)</h4>
+                            <div class="payment-details">
+                                <strong>Paybill:</strong> 123456<br>
+                                <strong>Account:</strong> DTSK-DONATE<br>
+                                <strong>Amount:</strong> <span id="mpesaAmount">KSh 0</span><br>
+                                <em style="font-size: 11px;">SMS code to: +254-111-438-968</em>
+                            </div>
+                        </div>
+
+                        <div class="payment-method">
+                            <h4>🏦 Bank Transfer</h4>
+                            <div class="payment-details">
+                                <strong>Account:</strong> 1234567890<br>
+                                <strong>Bank:</strong> [Your Bank]<br>
+                                <em style="font-size: 11px;">Email slip to: info@dtsk.or.ke</em>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary donate" onclick="showDonationSuccess()">Complete Donation
+                            →</button>
+
+                        <div
+                            style="background: #e6f4ea; padding: 15px; border-radius: 8px; border-left: 4px solid #48bb78; margin-top: 15px;">
+                            <p style="color: #2d5a44; font-size: 12px;">
+                                🔒 <strong>Secure & Transparent:</strong> 85% goes directly to programs. Annual reports
+                                published on our website.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TEAM TAB -->
+            <div class="tab-content" id="team">
+                <div class="hero" style="background: linear-gradient(135deg, #2c5282 0%, #1a365d 100%);">
+                    <h2>👥 Our Team</h2>
+                    <p>Meet the dedicated people behind DTSK</p>
+                </div>
+
+                <div class="contact-bar">
+                    DTSK - Autism Awareness, Acceptance, & Inclusion
+                </div>
+
+                <div class="content">
+                    <!-- Group 1 -->
+                    <div class="card">
+                        <h3>Leadership</h3>
+                        <div class="resource-item" style="border-left-color: #2c5282;">
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                <img src="alice_mundia.jpg"
+                                    style="width: 60px; height: 60px; border-radius: 30px; object-fit: cover;">
+                                <div>
+                                    <h4 style="margin: 0;">Alice Mundia</h4>
+                                    <p style="margin: 0; font-size: 12px; color: #718096;">Chairperson</p>
+                                </div>
+                            </div>
+                            <p>Mother, caregiver, and advocate with 15 years experience. Co-founded DTSK in 2015.</p>
+                        </div>
+
+                        <div class="resource-item" style="border-left-color: #2c5282;">
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                <img src="james_karanja.jpg"
+                                    style="width: 60px; height: 60px; border-radius: 30px; object-fit: cover;">
+                                <div>
+                                    <h4 style="margin: 0;">James Karanja</h4>
+                                    <p style="margin: 0; font-size: 12px; color: #718096;">Vice-Chairperson</p>
+                                </div>
+                            </div>
+                            <p>Special education expert and co-founder. Leading the Naweza Microenterprise Project.</p>
+                        </div>
+                    </div>
+
+                    <!-- Group 2 -->
+                    <div class="card">
+                        <h3>Executive Committee</h3>
+                        <div class="resource-item" style="border-left-color: #2c5282;">
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                <img src="joyceline_kinyua.jpg"
+                                    style="width: 60px; height: 60px; border-radius: 30px; object-fit: cover;">
+                                <div>
+                                    <h4 style="margin: 0;">Joyceline Kinyua</h4>
+                                    <p style="margin: 0; font-size: 12px; color: #718096;">Secretary</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="resource-item" style="border-left-color: #2c5282;">
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                <img src="naomi_kakuvi.jpg"
+                                    style="width: 60px; height: 60px; border-radius: 30px; object-fit: cover;">
+                                <div>
+                                    <h4 style="margin: 0;">Naomi Kakuvi</h4>
+                                    <p style="margin: 0; font-size: 12px; color: #718096;">Treasurer</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="resource-item" style="border-left-color: #2c5282;">
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                <img src="eric_kihiu.jpg"
+                                    style="width: 60px; height: 60px; border-radius: 30px; object-fit: cover;">
+                                <div>
+                                    <h4 style="margin: 0;">Eric Kihiu</h4>
+                                    <p style="margin: 0; font-size: 12px; color: #718096;">Assistant Treasurer</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group 3 -->
+                    <div class="card">
+                        <h3>Administration</h3>
+                        <div class="resource-item" style="border-left-color: #2c5282;">
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                <img src="winnie_ndeta.jpg"
+                                    style="width: 60px; height: 60px; border-radius: 30px; object-fit: cover;">
+                                <div>
+                                    <h4 style="margin: 0;">Winnie Ndeta</h4>
+                                    <p style="margin: 0; font-size: 12px; color: #718096;">Communications</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="resource-item" style="border-left-color: #2c5282;">
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                <img src="alice_kimani.jpg"
+                                    style="width: 60px; height: 60px; border-radius: 30px; object-fit: cover;">
+                                <div>
+                                    <h4 style="margin: 0;">Alice Kimani</h4>
+                                    <p style="margin: 0; font-size: 12px; color: #718096;">Administrator</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group 4 -->
+                    <div class="card">
+                        <h3>Organizing</h3>
+                        <div class="resource-item" style="border-left-color: #2c5282;">
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                <img src="karen_muriuki.jpg"
+                                    style="width: 60px; height: 60px; border-radius: 30px; object-fit: cover;">
+                                <div>
+                                    <h4 style="margin: 0;">Karen Muriuki</h4>
+                                    <p style="margin: 0; font-size: 12px; color: #718096;">Organizing Sec.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="resource-item" style="border-left-color: #2c5282;">
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                <div
+                                    style="width: 60px; height: 60px; border-radius: 30px; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 20px;">
+                                    👤</div>
+                                <div>
+                                    <h4 style="margin: 0;">Agnes Marete</h4>
+                                    <p style="margin: 0; font-size: 12px; color: #718096;">Member</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CONTACT TAB -->
+            <div class="tab-content" id="contact">
+                <div class="hero" style="background: linear-gradient(135deg, #38b2ac 0%, #319795 100%);">
+                    <h2>📞 Get In Touch</h2>
+                    <p>We're here to help</p>
+                </div>
+
+                <div class="contact-bar">
+                    DTSK - Autism Awareness, Acceptance, & Inclusion
+                </div>
+
+                <div class="content">
+                    <div class="card">
+                        <h3>Contact Information</h3>
+                        <div class="payment-method">
+                            <h4>📍 Location</h4>
+                            <p style="font-size: 13px; color: #4a5568;">Blessed Hse Suite 106c, 1st Flr,<br>Opp. Garden
+                                City, Thika Rd Exit 7</p>
+                            <div
+                                style="margin-top: 10px; width: 100%; height: 150px; border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0;">
+                                <iframe
+                                    src="https://maps.google.com/maps?q=RW3M%2B55M%2C+Kahawa+Sukari%2C+Along+Baringo+Road%2C+Off+Thika+Super+Highway%2C+Ruiru%2C+Kenya&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                                    width="100%" height="100%" frameborder="0" style="border:0;"
+                                    allowfullscreen></iframe>
+                            </div>
+                        </div>
+
+                        <div class="payment-method">
+                            <h4>📞 Phone</h4>
+                            <a href="tel:+254111438968"
+                                style="color: #3182ce; font-weight: 600; text-decoration: none;">+254-111-438-968</a>
+                            <p style="font-size: 11px; color: #718096; margin-top: 5px;">Mon - Fri, 9am - 5pm</p>
+                        </div>
+
+                        <div class="payment-method">
+                            <h4>✉️ Email</h4>
+                            <a href="mailto:info@dtsk.or.ke"
+                                style="color: #3182ce; font-weight: 600; text-decoration: none;">info@dtsk.or.ke</a>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Send a Message</h3>
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea
+                                style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 6px; font-size: 14px; min-height: 100px;"
+                                placeholder="How can we help?"></textarea>
+                        </div>
+                        <button class="btn btn-primary" style="background: #38b2ac;"
+                            onclick="alert('Message sent! We will reply shortly.')">Send Message</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    </div>
+
+    <!-- Success Messages -->
+    <div class="success-message" id="successMessage">
+        <h3>✅ Success!</h3>
+        <p id="successText"></p>
+    </div>
+
+    <!-- Demo Note -->
+    <div class="demo-note">
+        <p><strong>📱 Mobile Demo</strong></p>
+        <small>Switch tabs to see how each pathway works on phones</small>
+    </div>
+
+    <script>
+        let selectedDonationAmount = 0;
+
+        function switchTab(tabName) {
+            // Remove active from all tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Add active to selected tab
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+
+            // Scroll to top of content
+            document.querySelector('.phone-content').scrollTop = 0;
+        }
+
+        function showDownloadMessage() {
+            const message = document.getElementById('successMessage');
+            const text = document.getElementById('successText');
+            text.textContent = 'Enter your email to download this resource. You\'ll also receive weekly autism support tips!';
+            message.classList.add('show');
+
+            setTimeout(() => {
+                message.classList.remove('show');
+            }, 3000);
+        }
+
+        function showMembershipForm() {
+            const message = document.getElementById('successMessage');
+            const text = document.getElementById('successText');
+            text.textContent = 'Redirecting to membership registration form... You\'ll be able to pay via M-Pesa, bank transfer, or at our next meeting!';
+            message.classList.add('show');
+
+            setTimeout(() => {
+                message.classList.remove('show');
+            }, 3000);
+        }
+
+        function selectDonation(amount, event) {
+            selectedDonationAmount = amount;
+
+            // Remove selected from all
+            document.querySelectorAll('.amount-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+
+            // Add selected to clicked
+            event.currentTarget.classList.add('selected');
+
+            // Update totals
+            document.getElementById('donationTotal').textContent = 'KSh ' + amount.toLocaleString();
+            document.getElementById('mpesaAmount').textContent = 'KSh ' + amount.toLocaleString();
+        }
+
+        // Custom donation input
+        document.addEventListener('DOMContentLoaded', function () {
+            const customInput = document.getElementById('customDonation');
+            if (customInput) {
+                customInput.addEventListener('input', function () {
+                    const amount = parseInt(this.value) || 0;
+                    selectedDonationAmount = amount;
+
+                    // Remove selected from preset amounts
+                    document.querySelectorAll('.amount-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+
+                    // Update totals
+                    document.getElementById('donationTotal').textContent = 'KSh ' + amount.toLocaleString();
+                    document.getElementById('mpesaAmount').textContent = 'KSh ' + amount.toLocaleString();
+                });
+            }
+        });
+
+        function showDonationSuccess() {
+            if (selectedDonationAmount === 0) {
+                alert('Please select or enter a donation amount first');
+                return;
+            }
+
+            const message = document.getElementById('successMessage');
+            const text = document.getElementById('successText');
+            text.innerHTML = `Thank you for your donation of KSh ${selectedDonationAmount.toLocaleString()}!<br><br>
+            <strong>M-Pesa Instructions:</strong><br>
+            1. Go to M-Pesa menu<br>
+            2. Lipa na M-Pesa → Paybill<br>
+            3. Business Number: 123456<br>
+            4. Account: DTSK-DONATE<br>
+            5. Amount: KSh ${selectedDonationAmount.toLocaleString()}<br>
+            6. Enter PIN and confirm<br>
+            7. SMS confirmation code to: +254-111-438-968<br><br>
+            You'll receive a receipt within 24 hours. Thank you for supporting autism families in Kenya! 🙏`;
+
+            message.classList.add('show');
+
+            setTimeout(() => {
+                message.classList.remove('show');
+            }, 8000);
+        }
+    </script>
+</body>
+
+</html>

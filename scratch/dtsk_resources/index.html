@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources for Families - DTSK Kenya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f7fafc;
+        }
+        
+        /* Header */
+        .header {
+            background: #2c5282;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .contact-info {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+        }
+        
+        /* Breadcrumb Navigation */
+        .breadcrumb {
+            background: white;
+            padding: 15px 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .breadcrumb a {
+            color: #2c5282;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Hero Section */
+        .resources-hero {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        
+        .resources-hero h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+        
+        .resources-hero p {
+            font-size: 18px;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Quick Action Bar */
+        .quick-actions {
+            background: white;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .quick-action-btn {
+            padding: 12px 25px;
+            background: #48bb78;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        
+        .quick-action-btn:hover {
+            background: #38a169;
+        }
+        
+        /* Main Content Container */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        /* Resource Categories Grid */
+        .resource-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+        
+        .category-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .category-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+        
+        .category-card p {
+            color: #718096;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+        
+        .resource-count {
+            display: inline-block;
+            background: #edf2f7;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+        
+        .view-resources-btn {
+            display: inline-block;
+            color: #48bb78;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .view-resources-btn:hover {
+            text-decoration: underline;
+        }
+        
+        /* Featured Resources Section */
+        .featured-section {
+            margin-bottom: 50px;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-header h2 {
+            font-size: 32px;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .section-header p {
+            color: #718096;
+            font-size: 16px;
+        }
+        
+        /* Resource Cards */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        
+        .resource-card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 4px solid #48bb78;
+            transition: box-shadow 0.3s;
+        }
+        
+        .resource-card:hover {
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .resource-type {
+            display: inline-block;
+            background: #c6f6d5;
+            color: #22543d;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .resource-card h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+        
+        .resource-card .description {
+            color: #4a5568;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .resource-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #718096;
+            margin-bottom: 15px;
+        }
+        
+        .download-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #48bb78;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        
+        .download-btn:hover {
+            background: #38a169;
+        }
+        
+        /* Email Capture Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .modal-content h3 {
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+        
+        .modal-content p {
+            margin-bottom: 25px;
+            color: #4a5568;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #48bb78;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn-primary {
+            flex: 1;
+            padding: 14px;
+            background: #48bb78;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .btn-primary:hover {
+            background: #38a169;
+        }
+        
+        .btn-secondary {
+            flex: 1;
+            padding: 14px;
+            background: #e2e8f0;
+            color: #2d3748;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+        
+        /* Cross-Promotion Sidebars */
+        .cross-promo {
+            background: #fff5e6;
+            border: 2px solid #ffa94d;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .cross-promo h3 {
+            color: #c05621;
+            margin-bottom: 10px;
+        }
+        
+        .cross-promo p {
+            color: #744210;
+            margin-bottom: 15px;
+        }
+        
+        .cross-promo-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #ed8936;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        
+        .cross-promo-btn:hover {
+            background: #dd6b20;
+        }
+        
+        /* Search Bar */
+        .search-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        
+        .search-box button {
+            padding: 14px 30px;
+            background: #48bb78;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .resources-hero h1 {
+                font-size: 28px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 5px;
+                margin-top: 10px;
+            }
+            
+            .resource-categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions {
+                flex-direction: column;
+            }
+            
+            .quick-action-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">DTSK – Autism Awareness</div>
+        <div class="contact-info">
+            <div>📞 +254-111-438-968</div>
+            <div>✉️ info@dtsk.or.ke</div>
+        </div>
+    </div>
+    
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="#home">Home</a> / <strong>Resources for Families</strong>
+    </div>
+    
+    <!-- Hero Section -->
+    <div class="resources-hero">
+        <h1>📚 Free Resources for Families</h1>
+        <p>Practical guides, legal information, and support tools to help you navigate your autism journey in Kenya</p>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <a href="#getting-started" class="quick-action-btn">🚀 Getting Started</a>
+        <a href="#legal-rights" class="quick-action-btn">⚖️ Legal Rights</a>
+        <a href="#therapy" class="quick-action-btn">🎯 Therapy Activities</a>
+        <a href="#education" class="quick-action-btn">🎓 Education</a>
+        <a href="#support" class="quick-action-btn">💬 Find Support</a>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Search Section -->
+        <div class="search-section">
+            <h3 style="margin-bottom: 15px; color: #2d3748;">🔍 Looking for something specific?</h3>
+            <div class="search-box">
+                <input type="text" placeholder="Search resources (e.g., 'school accommodations', 'sensory activities')..." id="searchInput">
+                <button onclick="searchResources()">Search</button>
+            </div>
+        </div>
+        
+        <!-- Featured Resources Section -->
+        <div class="featured-section">
+            <div class="section-header">
+                <h2>🌟 Most Downloaded Resources</h2>
+                <p>Start here - these guides help families immediately</p>
+            </div>
+            
+            <div class="resource-grid">
+                <!-- Resource 1 -->
+                <div class="resource-card">
+                    <span class="resource-type">PDF GUIDE</span>
+                    <h4>Understanding Autism: A Kenyan Parent's Guide</h4>
+                    <p class="description">
+                        Simple, culturally-relevant explanation of autism, early signs to watch for, and first steps after diagnosis. Written specifically for Kenyan families.
+                    </p>
+                    <div class="resource-meta">
+                        <span>📄 4 pages</span>
+                        <span>⏱️ 5 min read</span>
+                        <span>🌍 English & Kiswahili</span>
+                    </div>
+                    <a href="#" class="download-btn" onclick="showDownloadModal('Understanding Autism Guide'); return false;">
+                        📥 Download Free PDF
+                    </a>
+                </div>
+                
+                <!-- Resource 2 -->
+                <div class="resource-card">
+                    <span class="resource-type">LEGAL TEMPLATE</span>
+                    <h4>Your Child's Educational Rights in Kenya</h4>
+                    <p class="description">
+                        Know your child's constitutional rights, how to request school accommodations, template letter to principals, and what to do if schools refuse support.
+                    </p>
+                    <div class="resource-meta">
+                        <span>📄 3 pages + letter</span>
+                        <span>⚖️ Based on Article 54</span>
+                    </div>
+                    <a href="#" class="download-btn" onclick="showDownloadModal('Educational Rights Guide'); return false;">
+                        📥 Download Free PDF
+                    </a>
+                </div>
+                
+                <!-- Resource 3 -->
+                <div class="resource-card">
+                    <span class="resource-type">DIRECTORY</span>
+                    <h4>Finding Support Services in Kenya</h4>
+                    <p class="description">
+                        Updated list of autism therapists, diagnostic centers, special schools, and support organizations across major Kenyan cities (Nairobi, Mombasa, Kisumu, Eldoret).
+                    </p>
+                    <div class="resource-meta">
+                        <span>📍 By region</span>
+                        <span>📅 Updated Dec 2024</span>
+                    </div>
+                    <a href="#" class="download-btn" onclick="showDownloadModal('Service Directory'); return false;">
+                        📥 Download Free PDF
+                    </a>
+                </div>
+                
+                <!-- Resource 4 -->
+                <div class="resource-card">
+                    <span class="resource-type">ACTIVITY GUIDE</span>
+                    <h4>Therapy Activities You Can Do at Home</h4>
+                    <p class="description">
+                        Simple sensory activities, communication exercises, and behavior support strategies using everyday materials available in Kenya. No expensive equipment needed.
+                    </p>
+                    <div class="resource-meta">
+                        <span>📄 6 pages</span>
+                        <span>🎨 15+ activities</span>
+                    </div>
+                    <a href="#" class="download-btn" onclick="showDownloadModal('Home Activities Guide'); return false;">
+                        📥 Download Free PDF
+                    </a>
+                </div>
+                
+                <!-- Resource 5 -->
+                <div class="resource-card">
+                    <span class="resource-type">QUICK START</span>
+                    <h4>First Steps After Autism Diagnosis</h4>
+                    <p class="description">
+                        What to do in the first 30 days: finding the right professionals, starting early intervention, accessing government support, and joining parent communities.
+                    </p>
+                    <div class="resource-meta">
+                        <span>📄 2 pages</span>
+                        <span>✅ Step-by-step checklist</span>
+                    </div>
+                    <a href="#" class="download-btn" onclick="showDownloadModal('First Steps Guide'); return false;">
+                        📥 Download Free PDF
+                    </a>
+                </div>
+                
+                <!-- Resource 6 -->
+                <div class="resource-card">
+                    <span class="resource-type">SUPPORT GROUP INFO</span>
+                    <h4>How to Join a DTSK Support Group</h4>
+                    <p class="description">
+                        Information on our monthly parent support meetings, what to expect at your first meeting, locations across Kenya, and how to start your own local group.
+                    </p>
+                    <div class="resource-meta">
+                        <span>📄 1 page</span>
+                        <span>📅 Meeting schedule included</span>
+                    </div>
+                    <a href="#" class="download-btn" onclick="showDownloadModal('Support Group Info'); return false;">
+                        📥 Download Free PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cross-Promotion to Membership -->
+        <div class="cross-promo">
+            <h3>🤝 Want More In-Depth Support?</h3>
+            <p>DTSK members get access to expanded resources, monthly workshops, 1-on-1 advocacy support, and a WhatsApp community of parents who understand your journey.</p>
+            <a href="#membership" class="cross-promo-btn">Learn About Membership →</a>
+        </div>
+        
+        <!-- Resource Categories -->
+        <div class="section-header">
+            <h2>Browse by Category</h2>
+            <p>Explore all our resources organized by topic</p>
+        </div>
+        
+        <div class="resource-categories">
+            <!-- Category 1 -->
+            <div class="category-card" onclick="showCategory('autism-basics')">
+                <div class="category-icon">📖</div>
+                <h3>Understanding Autism</h3>
+                <p>What autism is, early signs, diagnosis process, and developmental milestones</p>
+                <span class="resource-count">8 resources</span><br>
+                <a href="#" class="view-resources-btn">View Resources →</a>
+            </div>
+            
+            <!-- Category 2 -->
+            <div class="category-card" onclick="showCategory('legal-rights')">
+                <div class="category-icon">⚖️</div>
+                <h3>Legal Rights & Advocacy</h3>
+                <p>Constitutional rights, education law, healthcare access, and template documents</p>
+                <span class="resource-count">6 resources</span><br>
+                <a href="#" class="view-resources-btn">View Resources →</a>
+            </div>
+            
+            <!-- Category 3 -->
+            <div class="category-card" onclick="showCategory('therapy')">
+                <div class="category-icon">🎯</div>
+                <h3>Therapy & Interventions</h3>
+                <p>Home activities, behavior strategies, communication tools, sensory support</p>
+                <span class="resource-count">12 resources</span><br>
+                <a href="#" class="view-resources-btn">View Resources →</a>
+            </div>
+            
+            <!-- Category 4 -->
+            <div class="category-card" onclick="showCategory('education')">
+                <div class="category-icon">🎓</div>
+                <h3>School & Education</h3>
+                <p>IEP planning, accommodation requests, working with teachers, school selection</p>
+                <span class="resource-count">7 resources</span><br>
+                <a href="#" class="view-resources-btn">View Resources →</a>
+            </div>
+            
+            <!-- Category 5 -->
+            <div class="category-card" onclick="showCategory('daily-life')">
+                <div class="category-icon">🏠</div>
+                <h3>Daily Living Skills</h3>
+                <p>Self-care routines, life skills training, independence building, safety tips</p>
+                <span class="resource-count">9 resources</span><br>
+                <a href="#" class="view-resources-btn">View Resources →</a>
+            </div>
+            
+            <!-- Category 6 -->
+            <div class="category-card" onclick="showCategory('support')">
+                <div class="category-icon">💬</div>
+                <h3>Support & Community</h3>
+                <p>Support groups, crisis resources, parent self-care, sibling support</p>
+                <span class="resource-count">5 resources</span><br>
+                <a href="#" class="view-resources-btn">View Resources →</a>
+            </div>
+        </div>
+        
+        <!-- Cross-Promotion to Donations -->
+        <div class="cross-promo" style="background: #ffe5e5; border-color: #ff6b6b;">
+            <h3 style="color: #c92a2a;">❤️ Help Us Create More Resources</h3>
+            <p style="color: #7d1e1e;">Every resource you've downloaded was made possible by donations from families like yours. Support us to help more families access this critical information.</p>
+            <a href="#donate" class="cross-promo-btn" style="background: #f56565;">Donate Now →</a>
+        </div>
+    </div>
+    
+    <!-- Download Modal -->
+    <div class="modal" id="downloadModal">
+        <div class="modal-content">
+            <h3>📥 Download Your Free Resource</h3>
+            <p>Enter your email to receive <strong id="resourceName"></strong> and stay updated with new resources and support information.</p>
+            
+            <form onsubmit="handleDownload(event)">
+                <div class="form-group">
+                    <label for="name">Your Name *</label>
+                    <input type="text" id="name" required placeholder="e.g., Jane Mwangi">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" required placeholder="e.g., jane@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="county">Your County (Optional)</label>
+                    <input type="text" id="county" placeholder="e.g., Nairobi">
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 25px;">
+                    <label style="display: flex; align-items: center; font-weight: normal;">
+                        <input type="checkbox" style="width: auto; margin-right: 10px;" id="newsletter">
+                        <span>Yes, send me weekly autism resources and support tips</span>
+                    </label>
+                </div>
+                
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-primary">Download Now</button>
+                    <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+            
+            <p style="margin-top: 20px; font-size: 13px; color: #718096;">
+                🔒 Your information is safe. We never share emails and you can unsubscribe anytime.
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        function showDownloadModal(resourceName) {
+            document.getElementById('resourceName').textContent = resourceName;
+            document.getElementById('downloadModal').classList.add('active');
+        }
+        
+        function closeModal() {
+            document.getElementById('downloadModal').classList.remove('active');
+        }
+        
+        function handleDownload(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const county = document.getElementById('county').value;
+            const newsletter = document.getElementById('newsletter').checked;
+            const resourceName = document.getElementById('resourceName').textContent;
+            
+            // In real implementation, this would send data to your server
+            console.log('Download Request:', {
+                name, email, county, newsletter, resourceName
+            });
+            
+            // Show success message
+            alert(`✅ Success! Check your email (${email}) for the download link to "${resourceName}".\n\nWe've also added you to our community. Welcome!`);
+            
+            closeModal();
+            
+            // Reset form
+            document.querySelector('form').reset();
+        }
+        
+        function searchResources() {
+            const query = document.getElementById('searchInput').value;
+            alert(`Searching for: "${query}"\n\nIn real implementation, this would filter resources based on your search.`);
+        }
+        
+        function showCategory(categoryId) {
+            alert(`Navigating to ${categoryId} category.\n\nIn real implementation, this would show all resources in this category.`);
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('downloadModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

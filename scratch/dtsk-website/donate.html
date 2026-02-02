@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate - DTSK</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<!-- Header -->
+<header class="header">
+    <div class="logo">
+        <img src="logo.png" alt="DTSK Logo" class="logo-img">
+        <span class="logo-text">DTSK - Autism Awareness, Acceptance, & Inclusion</span>
+    </div>
+    <div class="contact-info">
+        <div>📞 +254-111-438-968</div>
+        <div>✉️ info@dtsk.or.ke</div>
+        <div id="userMenu" class="user-menu">
+            <a href="login.html" class="auth-btn login">LOGIN</a>
+            <a href="register.html" class="auth-btn register">JOIN</a>
+        </div>
+    </div>
+</header>
+
+<!-- Navigation -->
+<nav class="nav">
+    <a href="index.html">HOME</a>
+
+    <div class="nav-dropdown">
+        <a href="resources.html" class="nav-dropdown-trigger">RESOURCES ▼</a>
+        <div class="nav-dropdown-menu">
+            <a href="getting-started.html">🚀 Getting Started</a>
+            <a href="legal-rights.html">⚖️ Legal Rights and Advocacy</a>
+            <a href="therapy.html">🎯 Therapy Activities</a>
+            <a href="education.html">🎓 Education</a>
+            <a href="support.html">💬 Find Support</a>
+        </div>
+    </div>
+
+    <div class="nav-dropdown">
+        <a href="membership.html" class="nav-dropdown-trigger">MEMBERSHIP ▼</a>
+        <div class="nav-dropdown-menu">
+            <a href="membership.html#benefits">💎 Benefits</a>
+            <a href="membership.html#types">💰 Membership Types</a>
+            <a href="register.html">✍️ Join Now</a>
+        </div>
+    </div>
+
+    <div class="nav-dropdown">
+        <a href="about.html" class="nav-dropdown-trigger">ABOUT ▼</a>
+        <div class="nav-dropdown-menu">
+            <a href="about.html#mission">🎯 Our Mission</a>
+            <a href="about.html#vision">👁️ Our Vision</a>
+            <a href="about.html#values">💎 Our Values</a>
+            <a href="about.html#whatwedo">🌟 What We Do</a>
+            <a href="our-team.html">👥 Our Team</a>
+        </div>
+    </div>
+
+    <a href="index.html#news">NEWS & EVENTS</a>
+    <a href="index.html#contact">CONTACT</a>
+    <div class="nav-search-container">
+        <input type="text" id="globalSearchInput" class="nav-search-input" placeholder="Search...">
+        <button class="nav-search-btn" onclick="toggleSearch()">🔍</button>
+    </div>
+    <a href="donate.html" class="nav-donate-btn">DONATE</a>
+</nav>
+
+<!-- 1. Hero Section (Emotional) -->
+<section>
+    <div class="section-hero donate-hero">
+        <h1>❤️ Support Our Mission</h1>
+        <p>Your donation helps us provide free resources, advocacy support, and community programs to families
+            across Kenya</p>
+    </div>
+    <div class="container">
+        <!-- 4. Visual Stats Section -->
+        <section class="visual-stats-section">
+            <div class="stats-grid purple-gradient">
+                <div class="stat-card transparent">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Families Supported</div>
+                </div>
+                <div class="stat-card transparent">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">Support Group Attendees</div>
+                </div>
+                <div class="stat-card transparent">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Caregivers Trained</div>
+                </div>
+                <div class="stat-card transparent">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Legal Advocacy Cases</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Impact Calculator -->
+        <section class="impact-calculator-section">
+            <h2 class="section-title">See the Power of Your Gift 💰</h2>
+            <div class="calculator-grid">
+                <div class="calc-item">
+                    <div class="calc-amount">KSh 500</div>
+                    <div class="calc-equals">=</div>
+                    <div class="calc-desc">Therapy materials for 2 children 📚</div>
+                </div>
+                <div class="calc-item">
+                    <div class="calc-amount">KSh 1,000</div>
+                    <div class="calc-equals">=</div>
+                    <div class="calc-desc">One support group meeting 💬</div>
+                </div>
+                <div class="calc-item">
+                    <div class="calc-amount">KSh 2,500</div>
+                    <div class="calc-equals">=</div>
+                    <div class="calc-desc">Resources for 50 rural families 📖</div>
+                </div>
+                <div class="calc-item">
+                    <div class="calc-amount">KSh 5,000</div>
+                    <div class="calc-equals">=</div>
+                    <div class="calc-desc">Full-day training workshop 🎓</div>
+                </div>
+                <div class="calc-item">
+                    <div class="calc-amount">KSh 10,000</div>
+                    <div class="calc-equals">=</div>
+                    <div class="calc-desc">Legal advocacy for 3 families ⚖️</div>
+                </div>
+                <div class="calc-item">
+                    <div class="calc-amount">KSh 25,000</div>
+                    <div class="calc-equals">=</div>
+                    <div class="calc-desc">Launch a new regional support group 🚀</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</section>
+
+<!-- 7. Complete Donation Form -->
+<section id="donationForm" class="donation-form-section">
+    <h2 class="section-title">Make Your Donation</h2>
+    <div class="donation-wrapper">
+
+        <!-- M-PESA FORM -->
+        <div id="mpesa-form" class="payment-content active">
+            <form id="mainDonationForm">
+                <!-- Frequency -->
+                <div class="form-group frequency-toggle">
+                    <label class="radio-label">
+                        <input type="radio" name="frequency" value="once" checked> One-Time Gift
+                    </label>
+                    <label class="radio-label highlight">
+                        <input type="radio" name="frequency" value="monthly"> ⭐ Monthly Giving
+                    </label>
+                </div>
+
+                <!-- Amount Selection -->
+                <div class="form-group">
+                    <label>Select Amount</label>
+                    <div class="amount-grid">
+                        <button type="button" class="amount-btn" onclick="selectAmount(500)">KSh 500</button>
+                        <button type="button" class="amount-btn" onclick="selectAmount(1000)">KSh 1,000</button>
+                        <button type="button" class="amount-btn" onclick="selectAmount(2500)">KSh 2,500</button>
+                        <button type="button" class="amount-btn" onclick="selectAmount(5000)">KSh 5,000</button>
+                        <button type="button" class="amount-btn" onclick="selectAmount(10000)">KSh
+                            10,000</button>
+                        <button type="button" class="amount-btn" onclick="selectAmount(25000)">KSh
+                            25,000</button>
+                    </div>
+                    <input type="number" id="customAmount" placeholder="Enter Custom Amount (KSh)"
+                        class="custom-amount-input">
+                    <div class="total-display">Total Donation: <span id="displayTotal">KSh 0</span></div>
+                </div>
+
+                <!-- Donor Info -->
+                <h3>Your Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone *</label>
+                        <input type="tel" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Country</label>
+                        <select>
+                            <option value="Kenya">Kenya</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Recognition -->
+                <div class="form-group">
+                    <label>Recognition Preference</label>
+                    <select>
+                        <option value="public">List my name publicly</option>
+                        <option value="anonymous">Keep donation anonymous</option>
+                        <option value="initials">Use initials only</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Dedication (Optional)</label>
+                    <input type="text" placeholder="In honor/memory of...">
+                </div>
+
+                <!-- Payment Instructions M-PESA -->
+                <div class="mpesa-instructions">
+                    <h4>📱 How to Pay via M-Pesa</h4>
+                    <ol>
+                        <li>Go to M-Pesa Menu > Lipa na M-Pesa</li>
+                        <li>Select <strong>Paybill</strong></li>
+                        <li>Enter Business Number: <strong>400222</strong></li>
+                        <li>Enter Account Number: <strong>249345#</strong></li>
+                        <li>Enter Amount: <strong id="instructionAmount">KSh [Amount]</strong></li>
+                        <li>Enter PIN and Confirm</li>
+                        <li>Wait for SMS confirmation</li>
+                    </ol>
+                </div>
+
+                <button type="submit" class="submit-donation-btn">I Have Sent the Payment ✅</button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>About DTSK</h3>
+            <p>Differently Talented Society of Kenya is a community organization dedicated to supporting autistic
+                individuals and their families through resources, advocacy, and inclusion.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="resources.html">Resources</a>
+            <a href="membership.html">Membership</a>
+            <a href="about.html">About Us</a>
+            <a href="donate.html">Donate</a>
+        </div>
+        <div class="footer-section">
+            <h3>Resources</h3>
+            <a href="getting-started.html">Getting Started</a>
+            <a href="legal-rights.html">Legal Rights and Advocacy</a>
+            <a href="therapy.html">Therapy Activities</a>
+            <a href="education.html">Education</a>
+        </div>
+        <div class="footer-section">
+            <h3>Connect With Us</h3>
+            <p>📞 +254-111-438-968</p>
+            <p>✉️ info@dtsk.or.ke</p>
+            <p>📍 Nairobi, Kenya</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 DTSK - Differently Talented Society of Kenya. All rights reserved.</p>
+        <p>Promoting Autism Awareness, Acceptance, & Inclusion</p>
+    </div>
+</footer>
+
+<!-- WhatsApp Widget -->
+<div id="whatsapp-widget" class="whatsapp-widget"></div>
+
+<script src="script.js"></script>
+<script src="whatsapp-widget.js"></script>
+<script>
+    // Inline script for donate page specific logic to be moved to script.js if needed or kept here
+    function selectQuickAmount(amount) {
+        document.getElementById('donationForm').scrollIntoView({ behavior: 'smooth' });
+        selectAmount(amount);
+    }
+
+    function selectAmount(amount) {
+        document.getElementById('customAmount').value = amount;
+        updateTotal();
+    }
+
+    const customInput = document.getElementById('customAmount');
+    if (customInput) {
+        customInput.addEventListener('input', updateTotal);
+    }
+
+    function updateTotal() {
+        const val = document.getElementById('customAmount').value;
+        document.getElementById('displayTotal').innerText = 'KSh ' + (val ? Number(val).toLocaleString() : '0');
+        document.getElementById('instructionAmount').innerText = 'KSh ' + (val ? Number(val).toLocaleString() : '[Amount]');
+    }
+</script>
+</body>
+
+</html>

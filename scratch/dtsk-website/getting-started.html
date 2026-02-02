@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting Started - DTSK</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <img src="logo.png" alt="DTSK Logo" class="logo-img">
+            <span class="logo-text">DTSK - Autism Awareness, Acceptance, & Inclusion</span>
+        </div>
+        <div class="contact-info">
+            <div>📞 +254-111-438-968</div>
+            <div>✉️ info@dtsk.or.ke</div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="index.html">HOME</a>
+
+        <div class="nav-dropdown">
+            <a href="resources.html" class="nav-dropdown-trigger">RESOURCES ▼</a>
+            <div class="nav-dropdown-menu">
+                <a href="getting-started.html">🚀 Getting Started</a>
+                <a href="legal-rights.html">⚖️ Legal Rights and Advocacy</a>
+                <a href="therapy.html">🎯 Therapy Activities</a>
+                <a href="education.html">🎓 Education</a>
+                <a href="support.html">💬 Find Support</a>
+            </div>
+        </div>
+
+        <div class="nav-dropdown">
+            <a href="membership.html" class="nav-dropdown-trigger">MEMBERSHIP ▼</a>
+            <div class="nav-dropdown-menu">
+                <a href="membership.html#benefits">💎 Benefits</a>
+                <a href="membership.html#types">💰 Membership Types</a>
+                <a href="register.html">✍️ Join Now</a>
+            </div>
+        </div>
+
+        <div class="nav-dropdown">
+            <a href="about.html" class="nav-dropdown-trigger">ABOUT ▼</a>
+            <div class="nav-dropdown-menu">
+                <a href="about.html#mission">🎯 Our Mission</a>
+                <a href="about.html#vision">👁️ Our Vision</a>
+                <a href="about.html#values">💎 Our Values</a>
+                <a href="about.html#whatwedo">🌟 What We Do</a>
+                <a href="our-team.html">👥 Our Team</a>
+            </div>
+        </div>
+
+        <a href="index.html#news">NEWS & EVENTS</a>
+        <a href="index.html#contact">CONTACT</a>
+        <div class="nav-search-container">
+            <input type="text" id="globalSearchInput" class="nav-search-input" placeholder="Search...">
+            <button class="nav-search-btn" onclick="toggleSearch()">🔍</button>
+        </div>
+        <a href="donate.html" class="nav-donate-btn">DONATE</a>
+    </nav>
+
+    <!-- MAIN SECTION -->
+    <section>
+        <div class="resources-hero">
+            <h1>🚀 Getting Started</h1>
+            <p>First Steps After Autism Diagnosis</p>
+        </div>
+
+        <div class="container">
+            <div class="search-section" style="border-left: 5px solid #2c5282;">
+                <h2 style="color: #2c5282; margin-bottom: 15px;">🚀 Getting Started: First Steps After Autism Diagnosis
+                </h2>
+                <p style="margin-bottom: 15px; font-size: 1.1em;">If your child has just been diagnosed with autism, or
+                    if you suspect autism, you're likely feeling overwhelmed. You're not alone - every parent on this
+                    journey has felt the same confusion and uncertainty.</p>
+
+                <p style="margin-bottom: 15px; font-weight: 600; color: #2d3748;">This section provides the essential
+                    information you need RIGHT NOW. We've organized everything into clear, actionable steps so you know
+                    exactly what to do first, second, and third.</p>
+
+                <p
+                    style="font-style: italic; color: #4a5568; background-color: #f7fafc; padding: 15px; border-radius: 6px;">
+                    Remember: Early support makes a tremendous difference, but there's no single "right" way to support
+                    an autistic child. These resources will help you understand your options and make informed decisions
+                    for your family.</p>
+            </div>
+
+            <!-- PDF Download Cards -->
+            <div class="resource-grid" id="gettingStartedResources">
+                <!-- Resource 1: First Week -->
+                <div class="resource-card">
+                    <span class="resource-type">PDF GUIDE</span>
+                    <h4>First Week Guide</h4>
+                    <p class="description">Essential immediate steps to take in the very first days. Covers processing
+                        the news, who to tell, and initial adjustments at home.</p>
+                    <div class="resource-meta">
+                        <span>📄 3 pages</span>
+                        <span>⏱️ 3 min read</span>
+                        <span>🌍 English</span>
+                    </div>
+                    <a href="first_week_guide.pdf" download class="download-btn">
+                        📥 Download Free PDF
+                    </a>
+                </div>
+
+                <!-- Resource 2: First 30 Days -->
+                <div class="resource-card">
+                    <span class="resource-type">PDF CHECKLIST</span>
+                    <h4>FIRST 30 DAYS GUIDE</h4>
+                    <p class="description">A comprehensive month-long roadmap. finding professionals, starting early
+                        intervention, and accessing government support services.</p>
+                    <div class="resource-meta">
+                        <span>📄 5 pages</span>
+                        <span>⏱️ 10 min read</span>
+                        <span>🌍 English & Kiswahili</span>
+                    </div>
+                    <a href="first_30_days_guide.pdf" download class="download-btn">
+                        📥 Download Free PDF
+                    </a>
+                </div>
+
+                <!-- Resource 3: Understanding Autism -->
+                <div class="resource-card">
+                    <span class="resource-type">PDF GUIDE</span>
+                    <h4>Understanding Autism: A Kenyan Parent's Guide</h4>
+                    <p class="description">Simple, culturally-relevant explanation of autism, common myths vs facts, and
+                        how to explain it to family members.</p>
+                    <div class="resource-meta">
+                        <span>📄 12 pages</span>
+                        <span>⏱️ 15 min read</span>
+                        <span>🌍 English & Kiswahili</span>
+                    </div>
+                    <a href="understanding_autism_guide.pdf" download class="download-btn">
+                        📥 Download Free PDF
+                    </a>
+                </div>
+
+                <!-- Resource 4: Services Directory -->
+                <div class="resource-card">
+                    <span class="resource-type">RESOURCE DIRECTORY</span>
+                    <h4>Finding Services & Support in Kenya</h4>
+                    <p class="description">Updated verified list of therapy centers, special needs schools, diagnostic
+                        clinicians, and support organizations by county.</p>
+                    <div class="resource-meta">
+                        <span>📄 20+ pages</span>
+                        <span>📅 Updated Dec 2024</span>
+                        <span>📍 Nationwide</span>
+                    </div>
+                    <a href="resource_directory.pdf" download class="download-btn">
+                        📥 Download Free PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About DTSK</h3>
+                <p>Differently Talented Society of Kenya is a community organization dedicated to supporting autistic
+                    individuals and their families through resources, advocacy, and inclusion.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="resources.html">Resources</a>
+                <a href="membership.html">Membership</a>
+                <a href="about.html">About Us</a>
+                <a href="index.html#donate">Donate</a>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <a href="getting-started.html">Getting Started</a>
+                <a href="legal-rights.html">Legal Rights and Advocacy</a>
+                <a href="therapy.html">Therapy Activities</a>
+                <a href="education.html">Education</a>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <p>📞 +254-111-438-968</p>
+                <p>✉️ info@dtsk.or.ke</p>
+                <p>📍 Nairobi, Kenya</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 DTSK - Differently Talented Society of Kenya. All rights reserved.</p>
+            <p>Promoting Autism Awareness, Acceptance, & Inclusion</p>
+        </div>
+    </footer>
+
+
+    <!-- WhatsApp Widget -->
+    <div id="whatsapp-widget" class="whatsapp-widget"></div>
+
+    <script src="script.js"></script>
+    <script src="whatsapp-widget.js"></script>
+    <script>
+        // Simple inline script to filter resources for this page if strictly needed, 
+        // or we can rely on manual content. For now, let's leave the grid empty
+        // or populated by the general script if adapted.
+        // A better approach for now might be to show relevant static content or specific logical subset.
+    </script>
+</body>
+
+</html>
